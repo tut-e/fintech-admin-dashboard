@@ -2,8 +2,15 @@ import { useState } from "react";
 import { Sidebar } from "./components/layout/Sidebar";
 import { Header } from "./components/layout/Header";
 import { KpiCards } from "./components/dashboard/KpiCards";
+import { DashboardCharts } from "./components/dashboard/DashboardCharts";
 import { dashboardDataByPeriod } from "./data/mockData";
 import "./components/layout/Layout.css";
+
+const periodOptions = new Array(
+  { id: "7d", label: "7 дней" },
+  { id: "30d", label: "30 дней" },
+  { id: "1y", label: "Год" },
+);
 
 function App() {
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -30,7 +37,30 @@ function App() {
         <main className="main-content">
           {activeTab === "dashboard" ? (
             <>
+              <div className="dashboard-toolbar">
+                <span className="dashboard-toolbar__label">
+                  Отчётный период:
+                </span>
+                <div className="period-switcher">
+                  {periodOptions.map((item) => (
+                    <button
+                      key={item.id}
+                      className={`period-switcher__btn ${
+                        period === item.id ? "period-switcher__btn--active" : ""
+                      }`}
+                      onClick={() => setPeriod(item.id)}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <KpiCards items={currentData.kpi} />
+              <DashboardCharts
+                cashflow={currentData.cashflow}
+                categories={currentData.categories}
+              />
             </>
           ) : (
             <div
