@@ -1,16 +1,65 @@
-# React + Vite
+<div align="center">
+  <img src="./.github/banner.svg" alt="FinPulse Admin Banner" width="100%" />
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<br /><br />
 
-Currently, two official plugins are available:
+[![Live Demo](https://shields.io)](https://YOUR_USERNAME.github.io/YOUR_REPO/)
+![React](https://shields.io)
+![Chart.js](https://shields.io)
+![CSS3](https://shields.io)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+</div>
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## О проекте
 
-## Expanding the ESLint configuration
+**FinPulse** — современная адаптивная панель администратора и финтех-дашборд, разработанная на **React**, **Chart.js** и чистом **CSS**. Проект демонстрирует архитектуру клиентского аналитического приложения с поддержкой тем оформления, интерактивной визуализацией финансовых потоков и фильтрацией данных в реальном времени.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Ключевой функционал
+
+- **Аналитический Dashboard:** KPI-карточки с индикаторами динамики (общий баланс, поступления, расходы, чистая прибыль).
+- **Интерактивные графики (Chart.js):**
+  - Линейный график денежного потока (_Cash Flow_) с плавными кривыми и кастомными подсказками.
+  - Кольцевая диаграмма (_Doughnut_) структуры расходов по категориям.
+- **Динамическая фильтрация по периодам:** переключение между срезами за **7 дней**, **30 дней** и **1 год** с мгновенным пересчётом KPI и графиков.
+- **Таблица транзакций:** живой поиск по контрагенту/ID, фильтрация по типу операции и статусу, сортировка по дате и сумме.
+- **Светлая и тёмная темы:** реализованы через CSS-переменные с сохранением выбора в `localStorage` и автоматической перерисовкой цветов Chart.js.
+- **Полная адаптивность (320px — 1920px+):** выдвижное drawer-меню на мобильных устройствах, адаптивные CSS Grid сетки и горизонтальный скролл таблиц.
+
+---
+
+## Технологический стек
+
+- **React** (функциональные компоненты, хуки `useState`, `useEffect`, `useMemo`)
+- **Vite** (сборка и dev-сервер)
+- **Chart.js / react-chartjs-2** (визуализация данных)
+- **CSS3** (Custom Properties, CSS Grid, Flexbox, Media Queries)
+- **Lucide React** (векторные иконки)
+- **Conventional Commits** (стандартизированная история коммитов)
+
+---
+
+## Локальный запуск
+
+```bash
+# Клонировать репозиторий
+git clone https://github.com
+
+# Перейти в папку проекта
+cd YOUR_REPO
+
+# Установить зависимости
+npm install
+
+# Запустить в режиме разработки
+npm run dev
+```
+
+---
+
+## Деплой на GitHub Pages
+
+```bash
+npm run deploy
+```

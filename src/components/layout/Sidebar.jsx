@@ -6,35 +6,31 @@ import {
   Users,
   Settings,
   X,
-  TrendingUp,
 } from "lucide-react";
 
-const navItems = [
+const navItems = new Array(
   { id: "dashboard", label: "Дашборд", icon: LayoutDashboard },
   { id: "transactions", label: "Транзакции", icon: ArrowLeftRight },
   { id: "wallets", label: "Счета и карты", icon: Wallet },
   { id: "analytics", label: "Аналитика", icon: PieChart },
   { id: "clients", label: "Клиенты", icon: Users },
   { id: "settings", label: "Настройки", icon: Settings },
-];
+);
 
 export function Sidebar({ activeTab, setActiveTab, isOpen, onClose }) {
   const handleSelect = (id) => {
     setActiveTab(id);
-    onClose(); // Закрываем меню на мобильных после выбора пункта
+    onClose();
   };
 
   return (
     <>
-      {/* Затемнение фона на мобильных при открытом меню */}
       {isOpen && <div className="sidebar-overlay" onClick={onClose} />}
 
       <aside className={`sidebar ${isOpen ? "sidebar--open" : ""}`}>
         <div className="sidebar__header">
           <div className="sidebar__logo">
-            <div className="sidebar__logo-icon">
-              <TrendingUp size={22} />
-            </div>
+            <img src="./logo.svg" alt="FinPulse Logo" width="36" height="36" />
             <span>FinPulse</span>
           </div>
           <button
