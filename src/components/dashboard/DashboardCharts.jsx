@@ -92,7 +92,10 @@ export function DashboardCharts({ cashflow, categories }) {
         labels: {
           color: textColor,
           usePointStyle: true,
+          pointStyle: "circle",
           boxWidth: 8,
+          boxHeight: 8,
+          padding: 16,
           font: { size: 12 },
         },
       },
