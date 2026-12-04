@@ -1,0 +1,244 @@
+.table-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.table-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.table-card__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.table-card__subtitle {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Панель фильтров */
+.table-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.table-search {
+  position: relative;
+  min-width: 220px;
+}
+
+.table-search__icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.table-search__input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px 0 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.table-search__input:focus {
+  border-color: var(--accent-primary);
+}
+
+.table-select {
+  height: 38px;
+  padding: 0 5px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.table-select:focus {
+  border-color: var(--accent-primary);
+}
+
+.table-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.table-reset-btn:hover {
+  background-color: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+/* Адаптивная таблица */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 14px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--bg-surface-hover);
+}
+
+.sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.sort-btn:hover {
+  color: var(--text-primary);
+}
+
+.sort-btn--right {
+  justify-content: flex-end;
+}
+
+.text-right {
+  text-align: right !important;
+}
+
+.data-table__id {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.data-table__client {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.data-table__category,
+.data-table__date {
+  color: var(--text-secondary);
+}
+
+.data-table__amount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table__amount--income {
+  color: var(--success);
+}
+
+.data-table__amount--expense {
+  color: var(--text-primary);
+}
+
+/* Бейджи статусов */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-badge--completed {
+  background-color: var(--success-bg);
+  color: var(--success);
+}
+
+.status-badge--pending {
+  background-color: var(--warning-bg);
+  color: var(--warning);
+}
+
+.status-badge--failed {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+}
+
+.data-table__empty {
+  text-align: center;
+  padding: 36px 16px !important;
+  color: var(--text-secondary);
+  white-space: normal !important;
+}
+
+@media (max-width: 640px) {
+  .table-card {
+    padding: 16px;
+  }
+
+  .table-filters,
+  .table-search,
+  .table-select,
+  .table-reset-btn {
+    width: 100%;
+  }
+}

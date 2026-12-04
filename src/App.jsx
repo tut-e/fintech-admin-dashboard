@@ -3,7 +3,8 @@ import { Sidebar } from "./components/layout/Sidebar";
 import { Header } from "./components/layout/Header";
 import { KpiCards } from "./components/dashboard/KpiCards";
 import { DashboardCharts } from "./components/dashboard/DashboardCharts";
-import { dashboardDataByPeriod } from "./data/mockData";
+import { TransactionsTable } from "./components/dashboard/TransactionsTable";
+import { dashboardDataByPeriod, initialTransactions } from "./data/mockData";
 import "./components/layout/Layout.css";
 
 const periodOptions = new Array(
@@ -35,7 +36,7 @@ function App() {
         />
 
         <main className="main-content">
-          {activeTab === "dashboard" ? (
+          {activeTab === "dashboard" && (
             <>
               <div className="dashboard-toolbar">
                 <span className="dashboard-toolbar__label">
@@ -61,8 +62,15 @@ function App() {
                 cashflow={currentData.cashflow}
                 categories={currentData.categories}
               />
+              <TransactionsTable transactions={initialTransactions} />
             </>
-          ) : (
+          )}
+
+          {activeTab === "transactions" && (
+            <TransactionsTable transactions={initialTransactions} />
+          )}
+
+          {activeTab !== "dashboard" && activeTab !== "transactions" && (
             <div
               style={{
                 padding: "40px 20px",
@@ -71,7 +79,7 @@ function App() {
               }}
             >
               Раздел «{activeTab}» находится в разработке. Переключитесь на
-              вкладку «Дашборд».
+              вкладку «Дашборд» или «Транзакции».
             </div>
           )}
         </main>
