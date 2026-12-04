@@ -279,3 +279,91 @@ export const initialTransactions = new Array(
     status: "completed",
   },
 );
+
+export const walletsData = new Array(
+  {
+    id: "ACC-01",
+    name: "Основной расчётный счёт",
+    bank: "Точка Банк",
+    number: "40702 810 4 0000 0048291",
+    balance: 3420500,
+    currency: "RUB",
+    status: "active",
+    gradient: "linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)",
+  },
+  {
+    id: "ACC-02",
+    name: "Резервный и налоговый фонд",
+    bank: "Т-Банк Бизнес",
+    number: "40702 810 9 0000 0091204",
+    balance: 1400000,
+    currency: "RUB",
+    status: "active",
+    gradient: "linear-gradient(135deg, #0f172a 0%, #334155 100%)",
+  },
+  {
+    id: "CARD-01",
+    name: "Корпоративная карта (Маркетинг)",
+    bank: "Виртуальная карта",
+    number: "•••• •••• •••• 4821",
+    balance: 245000,
+    limit: 500000,
+    currency: "RUB",
+    status: "active",
+    gradient: "linear-gradient(135deg, #059669 0%, #10b981 100%)",
+  },
+);
+
+export const monthlyComparisonData = {
+  labels: new Array("Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"),
+  revenue: new Array(5450000, 5600000, 5800000, 6000000, 6100000, 6400000),
+  profit: new Array(3200000, 3300000, 3420000, 3550000, 3560000, 3750000),
+};
+
+export const clientsData = new Array(
+  {
+    id: "CL-101",
+    name: "ООО «ТехноСфера»",
+    contact: "Дмитрий Волков",
+    email: "volkov@technosphera.ru",
+    plan: "Enterprise",
+    totalPaid: 4250000,
+    status: "active",
+  },
+  {
+    id: "CL-102",
+    name: "АО «Альфа-Логистик»",
+    contact: "Елена Соколова",
+    email: "sokolova@alfalogistic.ru",
+    plan: "Enterprise",
+    totalPaid: 6890000,
+    status: "active",
+  },
+  {
+    id: "CL-103",
+    name: "ПАО «СеверСталь Диджитал»",
+    contact: "Игорь Морозов",
+    email: "i.morozov@severdigital.ru",
+    plan: "Custom API",
+    totalPaid: 9400000,
+    status: "active",
+  },
+  {
+    id: "CL-104",
+    name: "ИП Смирнов А.В.",
+    contact: "Алексей Смирнов",
+    email: "smirnov.biz@yandex.ru",
+    plan: "Pro",
+    totalPaid: 720000,
+    status: "active",
+  },
+  {
+    id: "CL-105",
+    name: "ООО «МедГрупп»",
+    contact: "Ольга Белова",
+    email: "belova@medgroup-clinic.ru",
+    plan: "Pro",
+    totalPaid: 450000,
+    status: "inactive",
+  },
+);

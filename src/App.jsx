@@ -4,6 +4,10 @@ import { Header } from "./components/layout/Header";
 import { KpiCards } from "./components/dashboard/KpiCards";
 import { DashboardCharts } from "./components/dashboard/DashboardCharts";
 import { TransactionsTable } from "./components/dashboard/TransactionsTable";
+import { WalletsPage } from "./components/pages/WalletsPage";
+import { AnalyticsPage } from "./components/pages/AnalyticsPage";
+import { ClientsPage } from "./components/pages/ClientsPage";
+import { SettingsPage } from "./components/pages/SettingsPage";
 import { dashboardDataByPeriod, initialTransactions } from "./data/mockData";
 import "./components/layout/Layout.css";
 
@@ -70,18 +74,10 @@ function App() {
             <TransactionsTable transactions={initialTransactions} />
           )}
 
-          {activeTab !== "dashboard" && activeTab !== "transactions" && (
-            <div
-              style={{
-                padding: "40px 20px",
-                textAlign: "center",
-                color: "var(--text-secondary)",
-              }}
-            >
-              Раздел «{activeTab}» находится в разработке. Переключитесь на
-              вкладку «Дашборд» или «Транзакции».
-            </div>
-          )}
+          {activeTab === "wallets" && <WalletsPage />}
+          {activeTab === "analytics" && <AnalyticsPage />}
+          {activeTab === "clients" && <ClientsPage />}
+          {activeTab === "settings" && <SettingsPage />}
         </main>
       </div>
     </div>
