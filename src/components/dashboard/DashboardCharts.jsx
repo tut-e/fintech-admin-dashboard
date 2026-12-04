@@ -27,9 +27,11 @@ ChartJS.register(
 );
 
 export function DashboardCharts({ cashflow, categories }) {
-  const [isDark, setIsDark] = useState(
-    () => document.documentElement.getAttribute("data-theme") === "dark",
-  );
+  const [isDark, setIsDark] = useState(() => {
+    const attr = document.documentElement.getAttribute("data-theme");
+    if (attr) return attr === "dark";
+    return localStorage.getItem("finpulse-theme") === "dark";
+  });
 
   // Отслеживаем переключение темы, чтобы перекрашивать сетку и подписи Chart.js
   useEffect(() => {

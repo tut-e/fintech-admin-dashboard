@@ -42,6 +42,11 @@
       name="twitter:image"
       content="https://tut-e.github.io/fintech-admin-dashboard/og-banner.png"
     />
+
+    <script>
+      const savedTheme = localStorage.getItem("finpulse-theme") || "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    </script>
   </head>
   <body>
     <div id="root"></div>
