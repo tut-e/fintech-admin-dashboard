@@ -1,11 +1,16 @@
 import { useState } from "react";
 import { Sidebar } from "./components/layout/Sidebar";
 import { Header } from "./components/layout/Header";
+import { KpiCards } from "./components/dashboard/KpiCards";
+import { dashboardDataByPeriod } from "./data/mockData";
 import "./components/layout/Layout.css";
 
 function App() {
   const [activeTab, setActiveTab] = useState("dashboard");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [period, setPeriod] = useState("30d");
+
+  const currentData = dashboardDataByPeriod[period];
 
   return (
     <div className="app-layout">
@@ -24,9 +29,9 @@ function App() {
 
         <main className="main-content">
           {activeTab === "dashboard" ? (
-            <p style={{ color: "var(--text-secondary)" }}>
-              Здесь скоро появятся карточки KPI, графики и таблица транзакций!
-            </p>
+            <>
+              <KpiCards items={currentData.kpi} />
+            </>
           ) : (
             <div
               style={{
